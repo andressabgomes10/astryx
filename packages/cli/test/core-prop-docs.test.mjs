@@ -31,6 +31,7 @@ const UNCHECKED = {
     'src/ContextMenu/ContextMenuItem.doc.mjs ContextMenuItem',
     'src/Text/Heading.doc.mjs Heading',
     'src/theme/SyntaxTheme.doc.mjs SyntaxTheme',
+    'src/Table/tableAccessibilityGrid.doc.mjs tableAccessibilityGrid',
   ],
 };
 
