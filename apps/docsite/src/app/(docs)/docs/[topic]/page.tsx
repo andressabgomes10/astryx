@@ -12,9 +12,13 @@
 
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
-import {docTopics} from '../../../../generated/docsRegistry';
+import {
+  docAnchorRedirects,
+  docTopics,
+} from '../../../../generated/docsRegistry';
 import {packages} from '../../../../generated/packageRegistry';
 import {components} from '../../../../generated/componentRegistry';
+import {AnchorRedirect} from '../../../../components/docs/AnchorRedirect';
 import {ReferenceDocView} from '../../../../components/docs/ReferenceDocView';
 import {TokensDocView} from '../../../../components/docs/TokensDocView';
 import {PackageStubPage} from '../../../../components/docs/PackageStubPage';
@@ -109,8 +113,9 @@ export default async function DocPage({
     const isTokenTopic =
       topic.category === 'foundations' && TOKEN_TOPICS.has(topic.topic);
     const sections = linkifyDocSections(topic.sections, componentNames);
+    const movedAnchors = docAnchorRedirects[topic.topic];
 
-    return isTokenTopic ? (
+    const view = isTokenTopic ? (
       <TokensDocView
         title={topic.title}
         description={topic.description}
@@ -123,6 +128,14 @@ export default async function DocPage({
         description={topic.description}
         sections={sections}
       />
+    );
+    return movedAnchors ? (
+      <>
+        <AnchorRedirect anchors={movedAnchors} />
+        {view}
+      </>
+    ) : (
+      view
     );
   }
 
