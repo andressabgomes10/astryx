@@ -88,9 +88,9 @@ describe('guidance rows on a docs page', () => {
       ],
       ['Badge', 'StatusDot'],
     );
-    const items = (section.content[0].items ?? []).map(description => ({
+    const items = (section.content[0].items ?? []).map(item => ({
       guidance: false,
-      description,
+      description: typeof item === 'string' ? item : item.text,
     }));
 
     const html = renderToStaticMarkup(<BestPracticesBlock items={items} />);

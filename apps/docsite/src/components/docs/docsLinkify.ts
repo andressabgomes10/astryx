@@ -28,7 +28,18 @@ function linkifyBlock(block: ContentBlock, names: string[]): ContentBlock {
     case 'list':
       return block.items == null
         ? block
-        : {...block, items: block.items.map(linkify)};
+        : {
+            ...block,
+            items: block.items.map(item =>
+              typeof item === 'string'
+                ? linkify(item)
+                : {...item, text: linkify(item.text)},
+            ),
+          };
+    case 'image':
+      return block.caption == null
+        ? block
+        : {...block, caption: linkify(block.caption)};
     case 'table':
       // Column headers render as raw labels, not inline markdown — cells only.
       return block.rows == null
