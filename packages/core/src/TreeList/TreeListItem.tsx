@@ -4,7 +4,7 @@
 
 /**
  * @file TreeListItem.tsx
- * @input Uses React, StyleX, theme tokens, TreeListBranches, the shared press
+ * @input Uses React, StyleX, theme tokens, TreeListBranches, treeRowControls, the shared press
  *   overlays and the compositor press layer
  * @output Exports TreeListItem component (internal, not publicly exported)
  * @position Internal implementation; consumed by TreeList.tsx
@@ -41,6 +41,7 @@ import {mergeProps} from '../utils/mergeProps';
 import {useFocusAcrossSwap} from '../utils/useFocusAcrossSwap';
 import {useLinkComponent} from '../Link/useLinkComponent';
 import {TreeListBranches} from './TreeListBranches';
+import {rowSlotRef} from './treeRowControls';
 import type {TreeListDensity, TreeListVariant} from './TreeListTypes';
 import {themeProps} from '../utils/themeProps';
 import {useThemeIndicator} from '../Indicator/useThemeIndicator';
@@ -658,7 +659,9 @@ export function TreeListItem({
     <>
       {chevron}
       {isRenderable(startContent) && (
-        <span {...stylex.props(styles.startContent)}>{startContent}</span>
+        <span ref={rowSlotRef} {...stylex.props(styles.startContent)}>
+          {startContent}
+        </span>
       )}
       {href != null && isDisabled ? (
         // A disabled item's anchor has no destination, so neither the row's
@@ -707,7 +710,9 @@ export function TreeListItem({
         <span {...stylex.props(styles.content)}>{labelAndDescription}</span>
       )}
       {isRenderable(endContent) && (
-        <span {...stylex.props(styles.endContent)}>{endContent}</span>
+        <span ref={rowSlotRef} {...stylex.props(styles.endContent)}>
+          {endContent}
+        </span>
       )}
     </>
   );
